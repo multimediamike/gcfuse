@@ -11,3 +11,7 @@ autoconf || exit 1
 automake --add-missing || exit 1
 
 popd
+
+if test -z "$NOCONFIGURE"; then
+	$srcdir/configure --enable-maintainer-mode $*
+fi
